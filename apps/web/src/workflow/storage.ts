@@ -106,3 +106,11 @@ export function storeSavedWorkflows(workflows: SavedWorkflow[]): boolean {
     return false;
   }
 }
+
+/** The most recently saved version of a workflow, or null if it somehow has none. */
+export function latestVersion(workflow: SavedWorkflow): SavedWorkflowVersion | null {
+  return workflow.versions.reduce<SavedWorkflowVersion | null>(
+    (latest, version) => (!latest || version.version > latest.version ? version : latest),
+    null,
+  );
+}

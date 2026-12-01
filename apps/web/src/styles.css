@@ -102,3 +102,127 @@
 .react-flow__node.draggable{cursor:pointer}
 .react-flow__node.draggable.dragging,.react-flow__nodesselection-rect{cursor:move}
 .react-flow__node-workflow .react-flow__handle{cursor:crosshair}
+
+/* ------------------------------------------------------------------
+   Routing shell: AppShell pages (overview, details, infrastructure)
+   reuse .app-shell / .topbar / .workspace / .sidebar / .main-panel
+   from above. Only their own content needs new rules.
+   ------------------------------------------------------------------ */
+
+.overview-create{display:flex;gap:8px;flex-wrap:wrap}
+.overview-load-notice{font-size:11px;color:#b96531;background:#fff6ee;border:1px solid #f6dfc4;border-radius:8px;padding:8px 12px;margin:-6px 0 16px}
+.overview-no-results{color:#7d8798;font-size:12px;margin:20px 0}
+
+.dashboard-stats{display:flex;gap:12px;margin-bottom:18px;flex-wrap:wrap}
+.dashboard-stat{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #e4e8f0;border-radius:10px;padding:12px 16px;min-width:140px}
+.dashboard-stat small{display:block;color:#919bad;font-size:10px}
+.dashboard-stat b{display:block;font-size:18px;color:#182235}
+.stat-icon{width:34px;height:34px;display:grid;place-items:center;border-radius:9px;flex-shrink:0}
+.stat-icon.purple{background:#f2edff;color:#8262cb}
+.stat-icon.orange{background:#fff4df;color:#bd8423}
+.stat-icon.green{background:#eaf8f2;color:#2c9d70}
+
+.dashboard-search{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #dfe5ed;border-radius:8px;padding:8px 12px;max-width:320px;margin-bottom:16px;color:#9aa3b2}
+.dashboard-search input{border:0;outline:0;flex:1;font-size:12px;color:#243047}
+
+.empty-state{background:#fff;border:1px dashed #d8deea;border-radius:12px;padding:40px 24px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px}
+.empty-state-icon{width:52px;height:52px;display:grid;place-items:center;border-radius:14px;background:#eef0ff;color:#4f62e8;margin-bottom:6px}
+.empty-state h2{font-size:17px;margin:0;color:#182235}
+.empty-state p{font-size:12px;color:#7d8798;max-width:440px;margin:0;line-height:1.6}
+.empty-state-actions{display:flex;gap:8px;margin-top:10px}
+
+.workflow-card-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.workflow-card{background:#fff;border:1px solid #e4e8f0;border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.workflow-card-top{display:flex;align-items:center;justify-content:space-between}
+.workflow-card-icon{width:30px;height:30px;display:grid;place-items:center;border-radius:8px;background:#eef0ff;color:#4f62e8}
+.workflow-card-status{display:inline-flex;align-items:center;gap:4px;font-size:9.5px;font-weight:700;border-radius:5px;padding:3px 7px}
+.workflow-card-status.valid{background:#eaf8f2;color:#2e936f}
+.workflow-card-status.issues{background:#fff1e9;color:#b96531}
+.workflow-card h3{margin:0;font-size:14px;color:#182235;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.workflow-card-meta-line{margin:0;font-size:10.5px;color:#919bad}
+.workflow-card-meta{display:flex;align-items:center;justify-content:space-between;font-size:10px;color:#919bad}
+.workflow-card-meta span{display:inline-flex;align-items:center;gap:4px}
+.workflow-card-actions{display:flex;align-items:center;gap:6px;margin-top:4px}
+.workflow-card-actions .button{flex:none}
+
+.mini-preview{display:flex;align-items:center;padding:4px 0;overflow:hidden}
+.mini-preview-step{display:flex;align-items:center}
+.mini-preview-dot{width:9px;height:9px;border-radius:50%;flex-shrink:0}
+.mini-preview-line{width:16px;height:2px;background:#dfe3ec;flex-shrink:0}
+.mini-preview-more{font-size:9px;color:#919bad;margin-left:4px}
+.mini-preview-empty{font-size:10.5px;color:#b3bac8;font-style:italic;padding:8px 0}
+
+.icon-button{width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;border-radius:7px}
+.icon-button:hover{background:#f2f4ff;color:#4f62e8}
+.icon-button-danger:hover{background:#fff1ef;color:#b83f35}
+
+.back-link{display:inline-flex;align-items:center;gap:6px;color:#667287;font-size:11px;font-weight:650;text-decoration:none;margin-bottom:16px}
+.back-link:hover{color:#4f62e8}
+
+.details-grid{display:grid;grid-template-columns:1.3fr 1fr;grid-template-areas:"pipeline validation" "pipeline versions";gap:14px;align-items:start}
+.details-panel-pipeline{grid-area:pipeline}
+.details-panel-validation{grid-area:validation}
+.details-panel-versions{grid-area:versions}
+.details-panel{background:#fff;border:1px solid #e4e8f0;border-radius:10px;padding:16px;min-width:0}
+.details-steps{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+.details-steps li{display:flex;align-items:center;gap:10px}
+.details-steps b{display:block;font-size:12px;color:#182235}
+.details-step-summary{display:block;font-size:10.5px;color:#919bad;font-family:ui-monospace,"Cascadia Code",Consolas,monospace}
+.details-step-summary.is-missing{font-family:inherit;font-style:italic;color:#b65d42}
+.details-versions{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+.details-versions li{display:flex;align-items:center;gap:10px;font-size:11px;color:#556178}
+.details-versions li>span:first-child{font-weight:700;color:#182235}
+.details-version-date{display:flex;align-items:center;gap:4px;color:#919bad;flex:1}
+
+@media(max-width:900px){.details-grid{grid-template-columns:1fr;grid-template-areas:"pipeline" "validation" "versions"}}
+@media(max-width:700px){.workflow-card-grid{grid-template-columns:1fr}.overview-create{width:100%}.overview-create .button{flex:1}}
+
+/* ------------------------------------------------------------------
+   Full-screen designer: its own shell, not AppShell. The canvas gets
+   the whole window; .flow-canvas keeps its border and background, but
+   flex:1 with a zero flex-basis overrides its own clamp() height.
+   ------------------------------------------------------------------ */
+
+.designer-shell{height:100vh;display:flex;flex-direction:column;overflow:hidden;background:#f6f8fb}
+.designer-topbar{height:54px;flex:none;display:flex;align-items:center;gap:10px;padding:0 14px;background:#fff;border-bottom:1px solid #e7ebf1}
+.designer-topbar-spacer{flex:1}
+.designer-name-input{border:1px solid transparent;background:transparent;font-size:14px;font-weight:650;color:#182235;padding:6px 8px;border-radius:7px;min-width:120px;max-width:320px}
+.designer-name-input:hover,.designer-name-input:focus{border-color:#dfe5ed;background:#fbfcfe;outline:0}
+
+.designer-body{flex:1;display:flex;min-height:0}
+
+.designer-sidebar{background:#fff;border-right:1px solid #e7ebf1;padding:14px 10px;display:flex;flex-direction:column;gap:3px;width:230px;flex:none;overflow-y:auto}
+.designer-sidebar.is-collapsed{width:60px;padding:14px 8px}
+.designer-sidebar.is-collapsed .catalog-item{justify-content:center}
+.sidebar-collapse-toggle{align-self:flex-end;border:0;background:transparent;color:#9aa3b2;width:22px;height:22px;border-radius:5px;font-size:12px;margin-bottom:4px}
+.sidebar-collapse-toggle:hover{background:#f2f4ff;color:#4f62e8}
+.designer-sidebar.is-collapsed .sidebar-collapse-toggle{align-self:center}
+
+.designer-canvas-area{flex:1;display:flex;flex-direction:column;min-width:0;padding:10px;gap:8px;position:relative}
+.designer-context-bar{display:flex;gap:8px;flex-wrap:wrap}
+.designer-flow-canvas{flex:1;min-height:0;border-radius:8px}
+
+.designer-ai-button{position:absolute;top:18px;left:18px;z-index:6;width:42px;height:42px;border-radius:50%;border:0;background:#4f62e8;color:#fff;display:grid;place-items:center;box-shadow:0 4px 14px #4f62e84d}
+.designer-ai-button:hover{background:#4053d6}
+.designer-ai-popover{position:absolute;top:68px;left:18px;z-index:6;width:280px;background:#fff;border:1px solid #e0e6ef;border-radius:10px;padding:14px;box-shadow:0 8px 30px #26385818;display:flex;flex-direction:column;gap:8px}
+.designer-ai-popover label{font-size:10px;font-weight:700;color:#374258}
+.designer-ai-popover input{border:1px solid #dfe5ed;border-radius:7px;padding:8px;font-size:11px;outline-color:#6978ed}
+.designer-ai-popover small{color:#9aa3b2;font-size:9px;line-height:1.4}
+.designer-ai-popover .inspector-close{position:absolute;top:8px;right:8px;float:none}
+.designer-ai-popover .button{align-self:flex-start}
+
+.designer-drawer{background:#fff;border-top:1px solid #e7ebf1;flex:none}
+.designer-drawer-bar{display:flex;align-items:center;height:38px;padding:0 6px}
+.designer-drawer-segment{display:flex;align-items:center;gap:6px;border:0;background:transparent;height:100%;padding:0 14px;font-size:11px;color:#556178;border-right:1px solid #eef0f5;white-space:nowrap}
+.designer-drawer-segment:hover{background:#f8f9fc}
+.designer-drawer-log{flex:1;overflow:hidden;text-overflow:ellipsis;justify-content:flex-start;text-align:left;min-width:0}
+.designer-drawer-toggle{margin-left:auto;flex-shrink:0}
+.designer-drawer-panel{max-height:260px;overflow-y:auto;padding:14px 16px;border-top:1px solid #eef0f5}
+.designer-versions-panel{display:flex;flex-direction:column;gap:10px}
+
+@media(max-width:700px){
+  .designer-sidebar{position:absolute;z-index:7;height:100%;box-shadow:0 8px 30px #26385818}
+  .designer-sidebar.is-collapsed{width:0;padding:14px 0;overflow:hidden}
+  .designer-name-input{max-width:150px}
+  .node-inspector{left:12px;right:12px;width:auto}
+}
